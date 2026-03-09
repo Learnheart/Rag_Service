@@ -31,7 +31,7 @@ API được xây dựng trên **FastAPI (Python)**, tuân thủ RESTful convent
 
 | Role | Quyền |
 |------|-------|
-| **Admin** | Quản trị hệ thống: tenant, user, quota, audit, governance |
+| **Admin** | Quản trị hệ thống: user, quota, audit, governance |
 | **User** | Tạo KB, upload tài liệu, cấu hình pipeline, share KB, truy vấn |
 
 ### 2.2 Permission Model
@@ -83,7 +83,6 @@ POST   /api/v1/knowledge-bases/{kb_id}/export            # Export KB (documents 
   "visibility": "custom",
   "classification": "INTERNAL",
   "owner_id": "user_001",
-  "tenant_id": "tenant_001",
   "document_count": 0,
   "created_at": "2026-03-09T10:00:00Z"
 }
@@ -304,13 +303,13 @@ PUT    /api/v1/admin/users/{user_id}                      # Cập nhật user
 POST   /api/v1/admin/users/{user_id}/deactivate           # Deactivate user (offboarding)
 POST   /api/v1/admin/users/{user_id}/activate             # Reactivate user
 
-# Tenant Management
-GET    /api/v1/admin/tenants                              # Liệt kê tenants
-PUT    /api/v1/admin/tenants/{tenant_id}                  # Cập nhật tenant config
+# System Config
+GET    /api/v1/admin/config                                # Xem cấu hình hệ thống
+PUT    /api/v1/admin/config                                # Cập nhật cấu hình hệ thống
 
 # Quota Management
-GET    /api/v1/admin/tenants/{tenant_id}/quota             # Xem quota hiện tại vs usage
-PUT    /api/v1/admin/tenants/{tenant_id}/quota             # Cập nhật quota
+GET    /api/v1/admin/quota                                 # Xem quota hiện tại vs usage (system-wide)
+PUT    /api/v1/admin/quota                                 # Cập nhật quota hệ thống
 
 # Audit Logs
 GET    /api/v1/admin/audit-logs                            # Xem audit logs (filter by time, actor, action)
@@ -334,7 +333,6 @@ POST   /api/v1/admin/purge                                 # Force purge documen
 
 ```json
 {
-  "tenant_id": "tenant_001",
   "quotas": {
     "max_knowledge_bases": { "limit": 50, "used": 12 },
     "max_storage_gb": { "limit": 100, "used": 45.2, "warning_threshold_pct": 80 },

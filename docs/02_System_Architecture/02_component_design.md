@@ -97,7 +97,7 @@ Hệ thống gồm 4 nhóm thành phần chính:
 | **Knowledge Base** | Tạo/sửa/xóa KB, thay đổi visibility, export |
 | **Pipeline Config** | Cấu hình ingestion pipeline + retrieval pipeline per KB |
 | **Permissions** | Share KB cho user/group, quản lý KB-level permissions |
-| **Quota** | Quản lý quota per tenant/user (KB count, storage, rate limit) |
+| **Quota** | Quản lý quota per user (KB count, storage, rate limit) |
 
 ---
 
@@ -307,7 +307,6 @@ Mọi processing service đều **stateless**, được gọi tuần tự bởi 
 ```
 PostgreSQL
 ├── User Management
-│   ├── tenants          — Quản lý tenant
 │   ├── users            — Quản lý user
 │   ├── groups           — Quản lý group
 │   ├── user_groups      — Gán user vào group
@@ -370,7 +369,7 @@ RESTORE (từ Trash UI):
 AUTO PURGE (sau retention period):
   • Xóa vĩnh viễn khỏi PostgreSQL, MinIO, Milvus, Elasticsearch
   • Không thể phục hồi
-  • Retention period mặc định: 30 ngày (configurable per tenant)
+  • Retention period mặc định: 30 ngày (configurable bởi Admin)
 ```
 
 ---

@@ -101,14 +101,14 @@ Giao diện No-Code cho phép người dùng thực hiện mọi thao tác qua U
 | **Upload Documents** | Upload file, xử lý conflict (skip/rename/replace), quản lý Trash |
 | **Pipeline Builder** | Cấu hình pipeline ingestion/retrieval với smart defaults + advanced options |
 | **Query Interface** | Truy vấn hỏi đáp trên KB, xem kết quả với source citations |
-| **Admin Dashboard** | Giám sát hệ thống, quản lý user/tenant, quota, audit logs |
+| **Admin Dashboard** | Giám sát hệ thống, quản lý user, quota, audit logs |
 
 ### 4.2 API Gateway Layer
 
 Điểm entry duy nhất cho mọi request, chịu trách nhiệm:
 
 - **Authentication/Authorization** — Tích hợp SSO doanh nghiệp, kiểm tra quyền
-- **Rate Limiting** — Áp dụng quota per user/tenant (60 queries/phút per user)
+- **Rate Limiting** — Áp dụng quota per user (60 queries/phút per user)
 - **Request Routing** — Phân phối request đến đúng service
 
 Gồm 3 service chính:
@@ -143,7 +143,7 @@ Quy tắc quan trọng: **Không có queue giữa các step** — mọi service 
 
 | Component | Vai trò | Dữ liệu lưu trữ |
 |-----------|---------|-------------------|
-| **PostgreSQL 15+** | Metadata & config | Users, tenants, KBs, documents, chunks, pipeline configs, audit logs |
+| **PostgreSQL 15+** | Metadata & config | Users, KBs, documents, chunks, pipeline configs, audit logs |
 | **Milvus 2.3+** | Vector search | Chunk embeddings (COSINE, dimension 3072) |
 | **Elasticsearch 8.x** | Fulltext search | Chunk content, Vietnamese analyzer |
 | **MinIO** | Object storage | File gốc upload (path: `rag-storage/{kb_id}/documents/{doc_id_hash}.{ext}`) |

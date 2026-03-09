@@ -33,7 +33,7 @@
 - [ ] User chọn visibility: public / private / custom.
 - [ ] Nếu custom → user chọn được users/groups cụ thể.
 - [ ] KB được tạo với smart defaults cho pipeline config.
-- [ ] Hệ thống kiểm tra quota KB tối đa per tenant (default 50) → block nếu đạt quota.
+- [ ] Hệ thống kiểm tra quota KB tối đa per user (default 50) → block nếu đạt quota.
 - [ ] Audit log được ghi: action=CREATE, resource_type=KB.
 
 ---
@@ -100,8 +100,8 @@
   - Tồn tại + inactive → REACTIVATE.
 - [ ] Upload file vào MinIO, lưu metadata vào PostgreSQL.
 - [ ] Push request vào Ingestion Queue.
-- [ ] Kiểm tra ingestion concurrency quota (10 đồng thời per tenant).
-- [ ] Kiểm tra storage quota per tenant (warning 80%, block 100%).
+- [ ] Kiểm tra ingestion concurrency quota (10 đồng thời hệ thống).
+- [ ] Kiểm tra storage quota hệ thống (warning 80%, block 100%).
 - [ ] Kiểm tra documents per KB quota (default 10,000).
 
 ---
@@ -408,7 +408,7 @@
 - [ ] 3 levels: PUBLIC, INTERNAL (default cho private/custom KB), CONFIDENTIAL.
 - [ ] Label gắn ở KB level, kế thừa xuống document. Có thể override ở document level.
 - [ ] CONFIDENTIAL: mọi access (view, search, download) đều được audit log.
-- [ ] Admin có thể enforce minimum classification per tenant.
+- [ ] Admin có thể enforce minimum classification hệ thống.
 
 ---
 
@@ -426,7 +426,7 @@
 | Use Case | UC-A1, UC-A2 |
 
 **AC:**
-- [ ] Tạo user: nhập thông tin, default role = User, assign tenant, assign groups.
+- [ ] Tạo user: nhập thông tin, default role = User, assign groups.
 - [ ] Deactivate user: revoke sessions, xử lý KBs (transfer/archive/delete), revoke shared permissions.
 - [ ] Dormant detection: account không login 90 ngày → flag DORMANT, notify Admin.
 - [ ] Audit log cho mọi user management action.
@@ -448,14 +448,14 @@
 - [ ] Log format: timestamp, actor_id, actor_role, action, resource_type, resource_id, details (JSON), ip_address, correlation_id.
 - [ ] Immutable — không cho phép xóa hay sửa.
 - [ ] Retention: 365 ngày (configurable).
-- [ ] Bao phủ: KB (tạo/xóa/archive/restore/visibility/export), Document (upload/delete/restore/purge/retry/access CONFIDENTIAL), Permission (share/revoke), Pipeline Config (thay đổi config), User Management (tạo/deactivate/role change), Query CONFIDENTIAL KB, System (tenant config, retention policy, force purge).
+- [ ] Bao phủ: KB (tạo/xóa/archive/restore/visibility/export), Document (upload/delete/restore/purge/retry/access CONFIDENTIAL), Permission (share/revoke), Pipeline Config (thay đổi config), User Management (tạo/deactivate/role change), Query CONFIDENTIAL KB, System (cấu hình hệ thống, retention policy, force purge).
 - [ ] Có thể filter theo thời gian, actor, action type, resource.
 
 ---
 
 ### US-6.3: Quota Management
 
-**Là** Admin, **tôi muốn** thiết lập giới hạn tài nguyên per tenant, **để** đảm bảo hệ thống hoạt động ổn định.
+**Là** Admin, **tôi muốn** thiết lập giới hạn tài nguyên hệ thống, **để** đảm bảo hệ thống hoạt động ổn định.
 
 | Thuộc tính | Giá trị |
 |-----------|---------|
@@ -468,7 +468,7 @@
 - [ ] Các quota configurable: KB tối đa (50), storage (100GB), documents/KB (10,000), document size (200MB), ingestion concurrency (10), query rate (60/phút), export (5/ngày).
 - [ ] Hard limit: block action khi đạt quota (KB count, documents, document size, ingestion concurrency).
 - [ ] Soft limit: warning khi đạt 80% (storage) → hard limit ở 100%.
-- [ ] Dashboard hiển thị usage vs quota per tenant/user.
+- [ ] Dashboard hiển thị usage vs quota hệ thống/per user.
 - [ ] Alert khi đạt 80% bất kỳ quota nào.
 
 ---
@@ -485,7 +485,7 @@
 | Use Case | UC-A3 |
 
 **AC:**
-- [ ] Metrics: active users (7/30 ngày), KB usage (per tenant), ingestion health (process/success/fail/DLQ), query metrics (per day, P50/P95 latency, top KBs), resource utilization (storage vs quota, queue backlog, worker).
+- [ ] Metrics: active users (7/30 ngày), KB usage (hệ thống), ingestion health (process/success/fail/DLQ), query metrics (per day, P50/P95 latency, top KBs), resource utilization (storage vs quota, queue backlog, worker).
 - [ ] Audit highlights: recent permission changes, CONFIDENTIAL access, config changes.
 - [ ] Real-time hoặc near real-time refresh.
 
@@ -503,7 +503,7 @@
 | Use Case | UC-A1, UC-A2 |
 
 **AC:**
-- [ ] Onboarding: tạo user (hoặc SSO provision), default role=User, assign tenant+groups.
+- [ ] Onboarding: tạo user (hoặc SSO provision), default role=User, assign groups.
 - [ ] Offboarding: deactivate → revoke sessions → KB owner handling (transfer/archive/delete) → revoke shared permissions.
 - [ ] 100% data & permissions được xử lý khi offboard.
 - [ ] Audit log cho toàn bộ flow.

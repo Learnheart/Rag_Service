@@ -97,7 +97,7 @@
 | Thuộc tính | Chi tiết |
 |-----------|---------|
 | Cách đo | Checklist verification: mỗi action trong danh sách bắt buộc audit phải có log entry tương ứng |
-| Danh sách actions | KB (tạo/xóa/archive/restore/visibility/export), Document (upload/delete/restore/purge/retry/access CONFIDENTIAL), Permission (share/revoke), Pipeline Config (thay đổi), User Management (tạo/deactivate/role change), Query CONFIDENTIAL KB, System (tenant config/retention/force purge) |
+| Danh sách actions | KB (tạo/xóa/archive/restore/visibility/export), Document (upload/delete/restore/purge/retry/access CONFIDENTIAL), Permission (share/revoke), Pipeline Config (thay đổi), User Management (tạo/deactivate/role change), Query CONFIDENTIAL KB, System (cấu hình hệ thống/retention/force purge) |
 | Công cụ | Integration test: thực hiện từng action → verify audit log entry |
 | Tần suất | Verify mỗi cuối phase |
 
@@ -151,11 +151,11 @@ Các metrics liên quan đến error handling và system resilience:
 
 | Resource | Default Quota | Soft Warning | Hard Limit | Đối tượng |
 |----------|--------------|-------------|------------|-----------|
-| Số KB tối đa | 50 | — | Block tạo mới | Per tenant |
-| Storage tổng | 100 GB | 80% (80 GB) | 100% (block upload) | Per tenant |
+| Số KB tối đa | 50 | — | Block tạo mới | Per user |
+| Storage tổng | 100 GB | 80% (80 GB) | 100% (block upload) | Hệ thống |
 | Documents per KB | 10,000 | — | Block upload | Per KB |
 | Document size | 200 MB | — | Reject upload | Per file |
-| Ingestion concurrency | 10 | — | Queue throttling | Per tenant |
+| Ingestion concurrency | 10 | — | Queue throttling | Hệ thống |
 | Query rate | 60/phút | — | HTTP 429 | Per user |
 | Export | 5/ngày | — | Soft limit | Per user |
 

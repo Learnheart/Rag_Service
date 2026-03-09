@@ -11,14 +11,14 @@ Thư mục này chứa toàn bộ tài liệu về bảo mật, phân quyền v�
 - **RBAC & Permission Model:** Hệ thống 2 role (Admin, User) với KB-level permissions — share, inherit, visibility control.
 - **Data Governance:** Quản lý vòng đời dữ liệu (ACTIVE → ARCHIVED → SOFT_DELETED → PURGED), data classification (PUBLIC, INTERNAL, CONFIDENTIAL), retention policy.
 - **Audit Logging:** Ghi nhận immutable audit log cho mọi action quan trọng — format chuẩn, correlation ID xuyên suốt.
-- **Quota & Rate Limiting:** Giới hạn tài nguyên per tenant/user (KB count, storage, document size, query rate).
+- **Quota & Rate Limiting:** Giới hạn tài nguyên per user/hệ thống (KB count, storage, document size, query rate).
 - **Error Handling & Retry:** Chiến lược retry (exponential backoff), circuit breaker, graceful degradation, DLQ.
 - **User Lifecycle:** Onboarding, offboarding, dormant account management.
 
 ## Mô hình phân quyền
 
 ```
-Admin ─── Quản trị hệ thống, tenant, user, governance
+Admin ─── Quản trị hệ thống, user, governance
   │
 User ──── Tạo/quản lý KB, upload docs, config pipeline, truy vấn
   │
@@ -30,7 +30,7 @@ User ──── Tạo/quản lý KB, upload docs, config pipeline, truy vấn
 
 | Level | Label | Mô tả |
 |-------|-------|-------|
-| 1 | PUBLIC | Mọi user trong tenant đều truy cập |
+| 1 | PUBLIC | Mọi user trong hệ thống đều truy cập |
 | 2 | INTERNAL | Chỉ user được share |
 | 3 | CONFIDENTIAL | Yêu cầu explicit permission + audit mọi access |
 

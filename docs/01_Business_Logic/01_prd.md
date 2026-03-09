@@ -152,14 +152,14 @@ Chỉ 2 system role, phân quyền truy cập dựa trên KB-level sharing.
 
 | Role | Quyền |
 |------|-------|
-| **Admin** | Quản trị hệ thống: tenant, user, cấu hình hệ thống, giám sát governance, review DLQ, quản lý quota, audit logs |
+| **Admin** | Quản trị hệ thống: user, cấu hình hệ thống, giám sát governance, review DLQ, quản lý quota, audit logs |
 | **User** | Tự tạo KB, upload tài liệu, cấu hình pipeline, share KB, truy vấn KB được share, retry document lỗi |
 
 **Permission model:**
 
 | Cấp | Loại | Mô tả |
 |-----|------|-------|
-| KB Level | public | Tất cả users trong tenant truy cập được |
+| KB Level | public | Tất cả users trong hệ thống truy cập được |
 | KB Level | private | Chỉ KB owner |
 | KB Level | custom | Users/groups được chỉ định |
 | Document Level | inherit (default) | Kế thừa từ KB permission |
@@ -170,7 +170,7 @@ Chỉ 2 system role, phân quyền truy cập dựa trên KB-level sharing.
 - Mọi user tự tạo và quản lý KB của riêng mình.
 - Share KB cho user/group khác bằng cách cấp permission.
 - Mỗi KB có pipeline config riêng.
-- Hỗ trợ multi-tenant với data isolation.
+- Hỗ trợ phân quyền truy cập với data isolation theo user.
 
 ### 3.2 Ngoài phạm vi (Out-of-scope)
 
@@ -201,7 +201,7 @@ Chỉ 2 system role, phân quyền truy cập dựa trên KB-level sharing.
 | Kiến trúc | Microservices — mỗi processing service stateless, scale độc lập |
 | Queue | Chỉ 2 queue (Ingestion + Retrieval), config đi kèm request, sequential trong worker |
 | Auto-scale | HPA: Ingestion Workers (min 2, max 20), Retrieval Workers (min 2, max 10) |
-| Multi-tenant | Data isolation giữa các tenant |
+| Data Isolation | Data isolation giữa các user |
 | AI Models | Gọi qua AI Endpoint Platform (AIEP) — không gọi trực tiếp external API |
 | Embedding dimension | 3072 cho tất cả models |
 
@@ -311,7 +311,7 @@ Khi có xung đột giữa các tài liệu, **`00-project-brief-v2.md` luôn l�
 
 | Chủ đề | v2 Brief (chính thức) | Tài liệu cũ |
 |--------|----------------------|-------------|
-| RBAC | 2 role: Admin, User | 5 role: Admin, Tenant Admin, KB Manager, Contributor, Viewer |
+| RBAC | 2 role: Admin, User | 5 role: Admin, System Admin, KB Manager, Contributor, Viewer |
 | Document versioning | Không hỗ trợ (out-of-scope) | Có hỗ trợ versioning |
 | Content Segmenter | Module mới giữa Parser và Chunker | Không có (chỉ có Content Router) |
 | Embedding models | jinaai-v3, embed-multilingual-v3.0, voyage_code | openai-large, cohere, bge-large |

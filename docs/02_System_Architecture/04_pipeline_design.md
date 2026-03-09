@@ -66,7 +66,6 @@ Document → Parser → Content Segmenter → Chunker → Embedder → Indexer
   "pipeline_config": "pipeline_001",
   "user_context": {
     "user_id": "user_001",
-    "tenant_id": "tenant_001"
   }
 }
 ```
@@ -289,7 +288,7 @@ Query → Query Processor → Embedder → Searcher → Reranker → LLM → Res
 
 ```
 Layer 1: KB Permission Check (API Level)
-  ├── KB visibility = public   → Mọi user trong tenant OK
+  ├── KB visibility = public   → Mọi user trong hệ thống OK
   ├── KB visibility = private  → Chỉ KB owner
   └── KB visibility = custom   → Check kb_access table
   ❌ Không có quyền → 403 Forbidden

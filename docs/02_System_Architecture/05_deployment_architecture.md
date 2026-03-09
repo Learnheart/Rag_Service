@@ -176,7 +176,7 @@ CLOSED ──(5 failures/30s)──▶ OPEN ──(60s)──▶ HALF-OPEN
 | DLQ size > 10 | Warning | Admin review |
 | Queue backlog > 100 messages | Warning | Kiểm tra worker capacity |
 | Error rate > 5% trong 5 phút | Critical | Alert + investigation |
-| Storage usage > 80% quota | Warning | Notify admin + tenant owner |
+| Storage usage > 80% quota | Warning | Notify admin |
 | Worker pod OOM killed | Critical | Review resource limits |
 
 ---
@@ -200,20 +200,7 @@ CLOSED ──(5 failures/30s)──▶ OPEN ──(60s)──▶ HALF-OPEN
 
 ---
 
-## 7. Multi-Tenant Data Isolation
-
-| Layer | Isolation Mechanism |
-|-------|-------------------|
-| **API** | Tenant ID từ auth token, enforce ở mọi query |
-| **PostgreSQL** | `tenant_id` column trong mọi bảng chính, query filter luôn bao gồm tenant_id |
-| **Milvus** | Partition key hoặc collection prefix per tenant |
-| **Elasticsearch** | Index alias hoặc filter per tenant |
-| **MinIO** | Bucket hoặc prefix per tenant (optional — hiện tại dùng `rag-storage/{kb_id}/`) |
-| **Redis Queue** | Shared queue — tenant isolation qua request metadata, throttling per tenant |
-
----
-
-## 8. Networking & Security
+## 7. Networking & Security
 
 | Aspect | Cấu hình |
 |--------|----------|
@@ -225,7 +212,7 @@ CLOSED ──(5 failures/30s)──▶ OPEN ──(60s)──▶ HALF-OPEN
 
 ---
 
-## 9. Implementation Roadmap
+## 8. Implementation Roadmap
 
 | Phase | Tuần | Focus | Infrastructure |
 |-------|------|-------|---------------|
@@ -239,7 +226,7 @@ CLOSED ──(5 failures/30s)──▶ OPEN ──(60s)──▶ HALF-OPEN
 
 ---
 
-## 10. Tài liệu liên quan
+## 9. Tài liệu liên quan
 
 | Tài liệu | Mô tả |
 |-----------|-------|

@@ -12,7 +12,7 @@ Hệ thống có **2 nhóm người dùng** chính với 2 system role tương �
 
 | Nhóm | Role | Mô tả ngắn |
 |------|------|------------|
-| System Administrator | Admin | Quản trị hệ thống, tenant, user, governance |
+| System Administrator | Admin | Quản trị hệ thống, user, governance |
 | Knowledge Worker | User | Tạo KB, upload docs, config pipeline, truy vấn |
 
 ---
@@ -24,7 +24,7 @@ Hệ thống có **2 nhóm người dùng** chính với 2 system role tương �
 | Thuộc tính | Mô tả |
 |-----------|-------|
 | Tên role | Admin |
-| Mô tả | Quản trị viên hệ thống, chịu trách nhiệm quản lý tenant, user, cấu hình hệ thống tổng thể, giám sát governance |
+| Mô tả | Quản trị viên hệ thống, chịu trách nhiệm quản lý user, cấu hình hệ thống tổng thể, giám sát governance |
 | Background | IT Operations, System Administrator, DevOps |
 | Tần suất sử dụng | Hàng ngày — giám sát hệ thống; theo yêu cầu — xử lý sự cố, onboarding/offboarding |
 
@@ -32,15 +32,15 @@ Hệ thống có **2 nhóm người dùng** chính với 2 system role tương �
 
 | # | Nhu cầu | Mô tả chi tiết |
 |---|---------|----------------|
-| A1 | Quản lý tenant & user | Tạo tenant, tạo/deactivate user, assign role (Admin/User), assign vào group |
+| A1 | Quản lý user | Tạo/deactivate user, assign role (Admin/User), assign vào group |
 | A2 | Phân quyền role | Gán role Admin hoặc User cho từng user, quản lý group membership |
 | A3 | Giám sát system-wide | Dashboard tổng quan: active users, KB usage, ingestion health, query metrics, resource utilization |
 | A4 | Review DLQ | Xem danh sách documents fail liên tục (>3 retries), xử lý thủ công hoặc retry |
-| A5 | Quản lý quota | Thiết lập và điều chỉnh quota per tenant/user (KB count, storage, document limit, query rate) |
+| A5 | Quản lý quota | Thiết lập và điều chỉnh quota hệ thống/per user (KB count, storage, document limit, query rate) |
 | A6 | Onboarding/Offboarding | Tạo user mới qua Admin UI hoặc SSO provision; deactivate user với transfer/archive/delete KB options |
 | A7 | Review audit logs | Xem immutable audit logs theo thời gian, actor, action type, resource |
 | A8 | Usage dashboard | Xem real-time metrics: usage vs quota, queue backlog, worker utilization |
-| A9 | Enforce policies | Thiết lập data retention policy, minimum classification level per tenant, auto-purge schedule |
+| A9 | Enforce policies | Thiết lập data retention policy, minimum classification level hệ thống, auto-purge schedule |
 | A10 | Force purge | Xóa vĩnh viễn documents trong Trash trước khi hết retention period |
 
 ### 2.3 Use Cases — Admin
@@ -53,8 +53,7 @@ Hệ thống có **2 nhóm người dùng** chính với 2 system role tương �
 1. Admin truy cập User Management.
 2. Tạo user mới (hoặc user tự provision qua SSO).
 3. Default role = User.
-4. Assign user vào tenant.
-5. Thêm user vào groups phù hợp.
+4. Thêm user vào groups phù hợp.
 6. Hệ thống ghi audit log: action=CREATE, resource_type=User.
 
 **Luồng thay thế:**
@@ -85,7 +84,7 @@ Hệ thống có **2 nhóm người dùng** chính với 2 system role tương �
 1. Admin truy cập Admin Monitoring Dashboard.
 2. Xem các metrics:
    - Active users (7/30 ngày).
-   - KB usage: số KB, tổng documents, tổng storage per tenant.
+   - KB usage: số KB, tổng documents, tổng storage hệ thống.
    - Ingestion health: documents đang process, success rate, fail rate, DLQ size.
    - Query metrics: queries/day, P50/P95 latency, top queried KBs.
    - Resource utilization: storage vs quota, queue backlog, worker utilization.
@@ -110,27 +109,27 @@ Hệ thống có **2 nhóm người dùng** chính với 2 system role tương �
 
 #### UC-A5: Quản lý quota
 
-**Mô tả:** Admin điều chỉnh giới hạn tài nguyên cho tenant.
+**Mô tả:** Admin điều chỉnh giới hạn tài nguyên hệ thống.
 
 **Luồng chính:**
 1. Admin truy cập Quota Management.
-2. Xem usage hiện tại vs quota per tenant.
+2. Xem usage hiện tại vs quota hệ thống.
 3. Điều chỉnh quota (KB count, storage, documents/KB, document size, query rate, export limit).
-4. Hệ thống alert khi tenant đạt 80% bất kỳ quota nào.
+4. Hệ thống alert khi đạt 80% bất kỳ quota nào.
 
 ---
 
 #### UC-A6: Enforce data governance
 
-**Mô tả:** Admin thiết lập chính sách quản trị dữ liệu cho tenant.
+**Mô tả:** Admin thiết lập chính sách quản trị dữ liệu cho hệ thống.
 
 **Luồng chính:**
-1. Thiết lập data retention policy (configurable per tenant):
+1. Thiết lập data retention policy (configurable hệ thống):
    - Soft-deleted documents: 30 ngày (default).
    - Query logs: 90 ngày.
    - Pipeline logs: 30 ngày.
    - Audit logs: 365 ngày (immutable).
-2. Enforce minimum classification level per tenant (ví dụ: tenant Finance bắt buộc tối thiểu INTERNAL).
+2. Enforce minimum classification level hệ thống (ví dụ: bắt buộc tối thiểu INTERNAL cho một số nhóm).
 3. Export audit logs theo time range → CSV/JSON.
 
 ---
@@ -176,7 +175,7 @@ Hệ thống có **2 nhóm người dùng** chính với 2 system role tương �
 
 **Điều kiện tiên quyết:**
 - User đã đăng nhập.
-- Tenant chưa đạt quota KB tối đa.
+- Hệ thống chưa đạt quota KB tối đa cho user.
 
 ---
 
@@ -266,7 +265,7 @@ Hệ thống có **2 nhóm người dùng** chính với 2 system role tương �
 3. Không cần upload lại hay re-process.
 
 **Auto-purge:**
-- Sau retention period (30 ngày, configurable per tenant) → auto purge: xóa vĩnh viễn khỏi MinIO, Milvus, ES, PostgreSQL.
+- Sau retention period (30 ngày, configurable hệ thống) → auto purge: xóa vĩnh viễn khỏi MinIO, Milvus, ES, PostgreSQL.
 
 ---
 
