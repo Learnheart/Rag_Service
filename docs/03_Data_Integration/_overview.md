@@ -1,6 +1,6 @@
 # 03 — Data Integration
 
-[CẬP NHẬT: 09/03/2026]
+[CẬP NHẬT: 15/03/2026]
 
 ---
 
@@ -37,9 +37,9 @@ Query → Embed → Vector Search (Milvus) ──┐
 
 | Tài liệu | Trạng thái |
 |-----------|------------|
-| Data Models & Schema | [ ] Chưa tạo |
-| Ingestion Pipeline Design | [ ] Chưa tạo |
-| Retrieval Pipeline Design | [ ] Chưa tạo |
-| Content Segmentation Spec | [ ] Chưa tạo |
-| Storage Architecture | [ ] Chưa tạo |
-| Embedding Strategy | [ ] Chưa tạo |
+| Data Models & Schema | [x] Hoàn thành (`01_data_models.md`) |
+| Ingestion Pipeline Design | [x] Hoàn thành (`02_ingestion_pipeline.md`) |
+| Retrieval Pipeline Design | [x] Hoàn thành (`03_retrieval_pipeline.md`) |
+| Content Segmentation Spec | [x] Hoàn thành (`04_content_segmentation.md`) |
+| Storage Architecture | [x] Hoàn thành (`05_storage_architecture.md`) |
+| Embedding Strategy | [x] Hoàn thành (`06_embedding_strategy.md`) |

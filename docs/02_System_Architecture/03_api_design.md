@@ -8,7 +8,7 @@
 
 ## 1. Tổng quan
 
-API được xây dựng trên **FastAPI (Python)**, tuân thủ RESTful conventions, versioned tại `/api/v1/`. Mọi endpoint yêu cầu authentication qua SSO token (trừ health check).
+API được xây dựng trên **FastAPI (Python)**, tuân thủ RESTful conventions, versioned tại `/api/v1/`. Mọi endpoint yêu cầu authentication qua Bearer token (JWT) (trừ health check và các endpoint đăng ký/đăng nhập).
 
 **Base URL:** `/api/v1`
 
@@ -17,7 +17,7 @@ API được xây dựng trên **FastAPI (Python)**, tuân thủ RESTful convent
 | Quy tắc | Mô tả |
 |---------|-------|
 | Format | JSON (request & response) |
-| Auth | Bearer token (SSO integration) |
+| Auth | Bearer token (JWT — Email/OAuth2) |
 | Pagination | `?page=1&page_size=20` (default page_size = 20) |
 | Error format | `{ "error_code": "...", "message": "...", "details": {...} }` |
 | Correlation ID | Mọi request gắn `X-Correlation-ID` header, trace xuyên suốt pipeline |

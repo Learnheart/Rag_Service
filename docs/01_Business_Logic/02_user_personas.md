@@ -1,6 +1,6 @@
 # User Personas & Use Cases — RAG Service QuickWin
 
-[CẬP NHẬT: 09/03/2026]
+[CẬP NHẬT: 10/03/2026]
 
 > Nguồn chính thức: `00-project-brief-v2.md` — Section 3 (Người dùng mục tiêu)
 
@@ -37,7 +37,7 @@ Hệ thống có **2 nhóm người dùng** chính với 2 system role tương �
 | A3 | Giám sát system-wide | Dashboard tổng quan: active users, KB usage, ingestion health, query metrics, resource utilization |
 | A4 | Review DLQ | Xem danh sách documents fail liên tục (>3 retries), xử lý thủ công hoặc retry |
 | A5 | Quản lý quota | Thiết lập và điều chỉnh quota hệ thống/per user (KB count, storage, document limit, query rate) |
-| A6 | Onboarding/Offboarding | Tạo user mới qua Admin UI hoặc SSO provision; deactivate user với transfer/archive/delete KB options |
+| A6 | Quản lý tài khoản | Deactivate/ban user với transfer/archive/delete KB options; tạo user thủ công nếu cần; assign group cho user |
 | A7 | Review audit logs | Xem immutable audit logs theo thời gian, actor, action type, resource |
 | A8 | Usage dashboard | Xem real-time metrics: usage vs quota, queue backlog, worker utilization |
 | A9 | Enforce policies | Thiết lập data retention policy, minimum classification level hệ thống, auto-purge schedule |
@@ -45,19 +45,19 @@ Hệ thống có **2 nhóm người dùng** chính với 2 system role tương �
 
 ### 2.3 Use Cases — Admin
 
-#### UC-A1: Onboarding user mới
+#### UC-A1: Quản lý user mới (B2C — self-registration)
 
-**Mô tả:** Admin tạo tài khoản cho user mới gia nhập tổ chức.
+**Mô tả:** User tự đăng ký tài khoản. Admin chỉ can thiệp khi cần assign group hoặc xử lý tài khoản bất thường.
 
-**Luồng chính:**
-1. Admin truy cập User Management.
-2. Tạo user mới (hoặc user tự provision qua SSO).
-3. Default role = User.
-4. Thêm user vào groups phù hợp.
-6. Hệ thống ghi audit log: action=CREATE, resource_type=User.
+**Luồng chính (user tự đăng ký):**
+1. User đăng ký qua email/password hoặc OAuth2 (Google, GitHub).
+2. Default role = User.
+3. Hệ thống ghi audit log: action=CREATE, resource_type=User.
 
-**Luồng thay thế:**
-- User được provision tự động qua SSO → Admin chỉ cần verify và assign group.
+**Luồng thay thế (Admin tạo thủ công):**
+1. Admin truy cập User Management → tạo user mới.
+2. Nhập thông tin, default role = User.
+3. Thêm user vào groups phù hợp nếu cần.
 
 ---
 
@@ -357,3 +357,4 @@ Hệ thống có **2 nhóm người dùng** chính với 2 system role tương �
 | Version | Ngày | Thay đổi |
 |---------|------|----------|
 | 1.0 | 09/03/2026 | Tạo mới — 2 personas, 15 use cases chi tiết dựa trên project brief v2.1 |
+| 1.1 | 10/03/2026 | Cập nhật B2C: UC-A1 từ SSO-provision → self-registration flow, Admin A6 từ onboarding/offboarding → quản lý tài khoản |

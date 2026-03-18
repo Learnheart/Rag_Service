@@ -1,6 +1,6 @@
 # 05 — POC & Roadmap
 
-[CẬP NHẬT: 09/03/2026]
+[CẬP NHẬT: 15/03/2026]
 
 ---
 
@@ -33,8 +33,8 @@ Thư mục này chứa toàn bộ tài liệu về lộ trình triển khai và 
 
 | Tài liệu | Trạng thái |
 |-----------|------------|
-| Phase Planning Chi tiết | [ ] Chưa tạo |
-| Sprint Backlog | [ ] Chưa tạo |
-| POC Plan | [ ] Chưa tạo |
-| Risk Register | [ ] Chưa tạo |
-| Release Plan | [ ] Chưa tạo |
+| Phase Planning Chi tiết | [x] Hoàn thành (`01_phase_planning.md`) |
+| Sprint Backlog | [x] Hoàn thành (`02_sprint_backlog.md`) |
+| POC Plan | [x] Hoàn thành (`03_poc_plan.md`) |
+| Risk Register | [x] Hoàn thành (`04_risk_register.md`) |
+| Release Plan | [x] Hoàn thành (`05_release_plan.md`) |

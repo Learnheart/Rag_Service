@@ -1,6 +1,6 @@
 # Kiến trúc tổng quan — RAG Service QuickWin
 
-[CẬP NHẬT: 09/03/2026]
+[CẬP NHẬT: 10/03/2026]
 
 > Nguồn chính thức: `00-project-brief-v2.md` (v2.1) · `architecture.md` (v4.1.0)
 
@@ -107,7 +107,7 @@ Giao diện No-Code cho phép người dùng thực hiện mọi thao tác qua U
 
 Điểm entry duy nhất cho mọi request, chịu trách nhiệm:
 
-- **Authentication/Authorization** — Tích hợp SSO doanh nghiệp, kiểm tra quyền
+- **Authentication/Authorization** — Email/password + OAuth2 (Google, GitHub), kiểm tra quyền
 - **Rate Limiting** — Áp dụng quota per user (60 queries/phút per user)
 - **Request Routing** — Phân phối request đến đúng service
 
@@ -154,7 +154,7 @@ Quy tắc quan trọng: **Không có queue giữa các step** — mọi service 
 | Hệ thống | Vai trò |
 |-----------|---------|
 | **AI Endpoint Platform (AIEP)** | Cung cấp LLM, embedding models, reranker models — mọi model AI gọi qua AIEP |
-| **SSO doanh nghiệp** | Authentication — tích hợp hệ thống auth hiện có |
+| **Auth nội bộ (Email/Password + OAuth2)** | Authentication — user tự đăng ký (B2C), hỗ trợ Google, GitHub |
 
 ---
 

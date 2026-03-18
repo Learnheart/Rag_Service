@@ -1,6 +1,6 @@
 # User Stories & Acceptance Criteria — RAG Service QuickWin
 
-[CẬP NHẬT: 09/03/2026]
+[CẬP NHẬT: 10/03/2026]
 
 > Nguồn chính thức: `00-project-brief-v2.md`, mapping với use cases trong `02_user_personas.md`
 
@@ -426,8 +426,8 @@
 | Use Case | UC-A1, UC-A2 |
 
 **AC:**
-- [ ] Tạo user: nhập thông tin, default role = User, assign groups.
-- [ ] Deactivate user: revoke sessions, xử lý KBs (transfer/archive/delete), revoke shared permissions.
+- [ ] User tự đăng ký (email/OAuth2) — Admin cũng có thể tạo thủ công, default role = User, assign groups.
+- [ ] Deactivate/ban user: revoke sessions, xử lý KBs (transfer/archive/delete), revoke shared permissions.
 - [ ] Dormant detection: account không login 90 ngày → flag DORMANT, notify Admin.
 - [ ] Audit log cho mọi user management action.
 
@@ -491,9 +491,9 @@
 
 ---
 
-### US-6.5: User Onboarding/Offboarding
+### US-6.5: User Account Management (B2C)
 
-**Là** Admin, **tôi muốn** quy trình onboard/offboard user hoàn chỉnh, **để** đảm bảo không có data leak khi user rời tổ chức.
+**Là** Admin, **tôi muốn** quản lý tài khoản user (deactivate/ban, gán group), **để** kiểm soát truy cập và đảm bảo không có data leak khi cần xử lý tài khoản.
 
 | Thuộc tính | Giá trị |
 |-----------|---------|
@@ -503,9 +503,10 @@
 | Use Case | UC-A1, UC-A2 |
 
 **AC:**
-- [ ] Onboarding: tạo user (hoặc SSO provision), default role=User, assign groups.
-- [ ] Offboarding: deactivate → revoke sessions → KB owner handling (transfer/archive/delete) → revoke shared permissions.
-- [ ] 100% data & permissions được xử lý khi offboard.
+- [ ] User tự đăng ký qua email/password hoặc OAuth2 (Google, GitHub) — default role = User.
+- [ ] Admin có thể tạo user thủ công, assign group nếu cần.
+- [ ] Deactivate/ban: revoke sessions → KB owner handling (transfer/archive/delete) → revoke shared permissions.
+- [ ] 100% data & permissions được xử lý khi deactivate user.
 - [ ] Audit log cho toàn bộ flow.
 
 ---
@@ -587,3 +588,4 @@
 | Version | Ngày | Thay đổi |
 |---------|------|----------|
 | 1.0 | 09/03/2026 | Tạo mới — 7 epics, 24 user stories với acceptance criteria, mapping phase |
+| 1.1 | 10/03/2026 | Cập nhật B2C: US-6.1 và US-6.5 đổi từ SSO provision → self-registration, Admin role tập trung deactivate/ban thay vì onboard thủ công |

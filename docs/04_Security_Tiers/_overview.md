@@ -1,6 +1,6 @@
 # 04 — Security Tiers
 
-[CẬP NHẬT: 09/03/2026]
+[CẬP NHẬT: 15/03/2026]
 
 ---
 
@@ -43,9 +43,9 @@ User ──── Tạo/quản lý KB, upload docs, config pipeline, truy vấn
 
 | Tài liệu | Trạng thái |
 |-----------|------------|
-| RBAC & Permission Model | [ ] Chưa tạo |
-| Data Governance Policy | [ ] Chưa tạo |
-| Audit Logging Spec | [ ] Chưa tạo |
-| Quota & Rate Limiting | [ ] Chưa tạo |
-| Error Handling & Retry Strategy | [ ] Chưa tạo |
-| User Lifecycle Management | [ ] Chưa tạo |
+| RBAC & Permission Model | [x] Hoàn thành (`01_rbac_permission.md`) |
+| Data Governance Policy | [x] Hoàn thành (`02_data_governance.md`) |
+| Audit Logging Spec | [x] Hoàn thành (`03_audit_logging.md`) |
+| Quota & Rate Limiting | [x] Hoàn thành (`04_quota_rate_limiting.md`) |
+| Error Handling & Retry Strategy | [x] Hoàn thành (`05_error_handling.md`) |
+| User Lifecycle Management | [x] Hoàn thành (`06_user_lifecycle.md`) |

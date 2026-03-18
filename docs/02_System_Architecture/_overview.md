@@ -1,6 +1,6 @@
 # 02 — System Architecture
 
-[CẬP NHẬT: 09/03/2026]
+[CẬP NHẬT: 17/03/2026]
 
 ---
 
@@ -37,6 +37,7 @@ User Interface → API Gateway → Core Services → Queue (Redis)
 | 03 | [03_api_design.md](03_api_design.md) | Thiết kế API endpoints | RESTful API trên FastAPI: KB APIs, Document APIs (upload/conflict/trash/retry), Query APIs (sync/async), Pipeline Config APIs, Admin APIs (user/quota/audit/DLQ/dashboard), Health Check. Request/Response schema, error handling, HTTP status codes |
 | 04 | [04_pipeline_design.md](04_pipeline_design.md) | Thiết kế Pipeline | Ingestion Pipeline (Parser → Content Segmenter → Chunker → Embedder → Indexer), Retrieval Pipeline (Query Processor → Embedder → Searcher → Reranker → LLM), pipeline config JSON chi tiết, Content Type Detection & Segmentation, Error Handling & Retry Strategy (exponential backoff, DLQ, partial failure), Graceful Degradation, Query Logging cho future evaluation |
 | 05 | [05_deployment_architecture.md](05_deployment_architecture.md) | Kiến trúc triển khai | Kubernetes topology, Service Deployment Specs (replicas, HPA), Health Checks & Probes, Infrastructure Resilience (Circuit Breaker, Correlation ID, Alerting), Backup & Recovery (RPO/RTO), Networking & Security, Implementation Roadmap 10 tuần / 5 phases |
+| 06 | [06_sequence_diagrams.md](06_sequence_diagrams.md) | Sequence Diagrams | Mermaid sequence diagrams chi tiết: tổng quan hệ thống, upload document (conflict handling), ingestion pipeline (5 bước), sync/async query, hybrid search (RRF fusion), error handling & retry (DLQ), graceful degradation, soft delete & restore, permission check 2-layer |
 
 ---
 
@@ -103,3 +104,4 @@ Bảng mapping yêu cầu từ `00-project-brief-v2.md` sang tài liệu kiến 
 | API Design | [x] Hoàn thành |
 | Pipeline Design | [x] Hoàn thành |
 | Deployment Architecture | [x] Hoàn thành |
+| Sequence Diagrams | [x] Hoàn thành |

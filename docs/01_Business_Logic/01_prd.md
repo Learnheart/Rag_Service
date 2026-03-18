@@ -1,6 +1,6 @@
 # PRD — RAG Service QuickWin
 
-[CẬP NHẬT: 09/03/2026]
+[CẬP NHẬT: 10/03/2026]
 
 > Nguồn chính thức: `00-project-brief-v2.md` (v2.1, ngày 03/03/2025)
 
@@ -170,7 +170,7 @@ Chỉ 2 system role, phân quyền truy cập dựa trên KB-level sharing.
 - Mọi user tự tạo và quản lý KB của riêng mình.
 - Share KB cho user/group khác bằng cách cấp permission.
 - Mỗi KB có pipeline config riêng.
-- Hỗ trợ phân quyền truy cập với data isolation theo user.
+- Data isolation per user — mỗi user chỉ thấy KB của mình và KB được share.
 
 ### 3.2 Ngoài phạm vi (Out-of-scope)
 
@@ -217,7 +217,7 @@ Chỉ 2 system role, phân quyền truy cập dựa trên KB-level sharing.
 | Hệ thống | Vai trò |
 |-----------|---------|
 | AI Endpoint Platform (AIEP) | Cung cấp LLM, embedding model, reranker model |
-| Hệ thống authentication/SSO | Xác thực người dùng |
+| Auth nội bộ (Email/Password + OAuth2) | Xác thực người dùng — đăng ký tự do (B2C), hỗ trợ Google, GitHub |
 
 ---
 
@@ -324,3 +324,4 @@ Khi có xung đột giữa các tài liệu, **`00-project-brief-v2.md` luôn l�
 | Version | Ngày | Thay đổi |
 |---------|------|----------|
 | 1.0 | 09/03/2026 | Tạo PRD từ project brief v2.1, architecture.md, user_workflow.md |
+| 1.1 | 10/03/2026 | Cập nhật B2C: đổi SSO doanh nghiệp → Auth nội bộ (Email/Password + OAuth2), cập nhật F7 self-service KB |

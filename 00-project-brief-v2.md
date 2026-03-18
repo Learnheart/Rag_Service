@@ -50,7 +50,7 @@ No-Code RAG Platform cho phép knowledge workers tự xây dựng và vận hàn
 4. **Hybrid Search + Reranking** — Tìm kiếm kết hợp Vector Search (Milvus) + Fulltext Search (Elasticsearch) với RRF fusion, reranking bằng cross-encoder, và sinh câu trả lời bằng LLM. Hỗ trợ graceful degradation khi một search engine không khả dụng.
 5. **Document Management** — Upload với conflict handling (skip/rename/replace), soft delete & restore từ Trash, quản lý trạng thái document xuyên suốt pipeline.
 6. **Simplified RBAC + KB-level Permissions** — Chỉ 2 role: Admin (quản trị hệ thống) và User (mọi thao tác còn lại). Mọi user đều có thể tự tạo KB, upload tài liệu, cấu hình pipeline. Phân quyền truy cập dựa trên KB-level sharing: KB owner share KB cho user/group khác, ai có permission thì truy cập được. Document permission kế thừa từ KB (public/private/custom).
-7. **Self-service Knowledge Base** — Mọi user tự tạo và quản lý KB của riêng mình, share KB cho user/group khác bằng cách cấp permission. Mỗi KB có pipeline config riêng, hỗ trợ multi-tenant.
+7. **Self-service Knowledge Base** — Mọi user tự tạo và quản lý KB của riêng mình, share KB cho user/group khác bằng cách cấp permission. Mỗi KB có pipeline config riêng, data isolation per user.
 
 **Điều gì KHÔNG nằm trong scope:**
 1. Không hỗ trợ document versioning (user tự quản lý version, dùng replace khi cần cập nhật)
@@ -69,8 +69,8 @@ No-Code RAG Platform cho phép knowledge workers tự xây dựng và vận hàn
 
 **Nhóm người dùng 1:**
 - Tên: Admin (System Administrator)
-- Mô tả: Quản trị viên hệ thống, quản lý tenant, user, cấu hình hệ thống tổng thể, giám sát governance
-- Nhu cầu chính: Quản lý tenant & user, phân quyền role, giám sát system-wide, review DLQ (dead letter queue) cho documents fail, quản lý quota per tenant/user, xử lý user onboarding/offboarding, review audit logs, giám sát usage dashboard, enforce data retention và classification policies
+- Mô tả: Quản trị viên hệ thống, quản lý user, cấu hình hệ thống tổng thể, giám sát governance
+- Nhu cầu chính: Quản lý user, phân quyền role, giám sát system-wide, review DLQ (dead letter queue) cho documents fail, quản lý quota per user, xử lý user deactivation/ban, review audit logs, giám sát usage dashboard, enforce data retention và classification policies
 
 **Nhóm người dùng 2:**
 - Tên: User (Knowledge Worker)
@@ -100,7 +100,7 @@ No-Code RAG Platform cho phép knowledge workers tự xây dựng và vận hàn
 - Kiến trúc microservices: mỗi processing service (Parser, Content Segmenter, Chunker, Embedder, Indexer, Searcher, Reranker, LLM) là stateless và scale độc lập
 - Queue architecture: chỉ 2 queue (Ingestion Queue + Retrieval Queue), config đi kèm trong request, xử lý sequential trong worker (không có queue giữa các step)
 - Auto-scale workers qua HPA: Ingestion Workers (min 2, max 20), Retrieval Workers (min 2, max 10)
-- Hỗ trợ multi-tenant với data isolation
+- Data isolation per user
 - LLM/Embedding gọi qua internal AI Endpoint Platform (AIEP)
 
 **Ràng buộc business:**
@@ -109,7 +109,7 @@ No-Code RAG Platform cho phép knowledge workers tự xây dựng và vận hàn
 
 **Hệ thống hiện có cần tích hợp:**
 - AI Endpoint Platform (AIEP) — cung cấp LLM, embedding model, reranker model
-- Hệ thống authentication/SSO hiện có của doanh nghiệp
+- Auth nội bộ (Email/Password + OAuth2 — Google, GitHub)
 
 ---
 
@@ -131,8 +131,8 @@ No-Code RAG Platform cho phép knowledge workers tự xây dựng và vận hàn
 | Loại dữ liệu | Retention | Policy |
 |---|---|---|
 | Active documents | Không giới hạn | Lưu trữ cho đến khi user xóa hoặc archive |
-| Soft-deleted documents (Trash) | 30 ngày (configurable per tenant) | Auto purge sau retention period. Admin có thể force purge sớm hơn |
-| Query logs & metadata | 90 ngày (configurable per tenant) | Phục vụ audit trail và future evaluation module. Auto rotate sau retention period |
+| Soft-deleted documents (Trash) | 30 ngày (configurable) | Auto purge sau retention period. Admin có thể force purge sớm hơn |
+| Query logs & metadata | 90 ngày (configurable) | Phục vụ audit trail và future evaluation module. Auto rotate sau retention period |
 | Ingestion pipeline logs | 30 ngày | Structured logs phục vụ debugging. Auto rotate |
 | User activity audit logs | 365 ngày (configurable) | Compliance requirement. Immutable — không cho phép xóa hay sửa |
 
@@ -140,12 +140,12 @@ No-Code RAG Platform cho phép knowledge workers tự xây dựng và vận hàn
 
 | Level | Label | Mô tả | Quy tắc |
 |---|---|---|---|
-| Level 1 | `PUBLIC` | Tài liệu công khai, mọi user trong tenant đều truy cập được | Default cho KB có visibility = public |
+| Level 1 | `PUBLIC` | Tài liệu công khai, mọi user trong hệ thống đều truy cập được | Default cho KB có visibility = public |
 | Level 2 | `INTERNAL` | Tài liệu nội bộ, chỉ user được share mới truy cập | Default cho KB có visibility = private hoặc custom |
 | Level 3 | `CONFIDENTIAL` | Tài liệu nhạy cảm, yêu cầu explicit permission và audit mọi access | KB owner gắn label thủ công. Mọi access (view, search, download) đều được audit log |
 
 - Classification label được gắn ở KB level (kế thừa xuống document) hoặc override ở document level.
-- Admin có thể enforce minimum classification level per tenant (ví dụ: tenant Finance bắt buộc tối thiểu `INTERNAL`).
+- Admin có thể enforce minimum classification level hệ thống (ví dụ: bắt buộc tối thiểu `INTERNAL` cho một số nhóm KB nhạy cảm).
 
 **Data Export & Portability:**
 - KB owner có thể export toàn bộ KB: documents gốc + metadata + pipeline config → package dạng ZIP
@@ -174,7 +174,7 @@ Mọi action quan trọng đều được ghi immutable audit log với format:
 | `actor_id` | User thực hiện |
 | `actor_role` | Admin / User |
 | `action` | Loại action (CREATE, UPDATE, DELETE, SHARE, ACCESS, QUERY, CONFIG_CHANGE, EXPORT...) |
-| `resource_type` | KB / Document / User / Tenant / Pipeline Config |
+| `resource_type` | KB / Document / User / Pipeline Config |
 | `resource_id` | ID của resource bị tác động |
 | `details` | JSON chi tiết thay đổi (before/after cho UPDATE, permission granted cho SHARE...) |
 | `ip_address` | IP của actor |
@@ -190,29 +190,29 @@ Các action bắt buộc audit:
 | Pipeline Config | Thay đổi chunking strategy, embedding model, search config, reranker config |
 | User Management | Tạo user, deactivate user, thay đổi role, offboard user |
 | Query | Truy vấn trên KB có label CONFIDENTIAL (log query text + retrieved docs) |
-| System | Thay đổi tenant config, thay đổi retention policy, force purge |
+| System | Thay đổi retention policy, thay đổi system config, force purge |
 
 **Usage Quota & Rate Limiting:**
 
-| Resource | Default Quota (per tenant) | Configurable | Enforcement |
+| Resource | Default Quota (hệ thống/per user) | Configurable | Enforcement |
 |---|---|---|---|
-| Số KB tối đa | 50 | Có (Admin set per tenant) | Hard limit — block tạo mới khi đạt quota |
+| Số KB tối đa | 50 | Có (Admin set) | Hard limit — block tạo mới khi đạt quota |
 | Storage tổng (documents gốc) | 100 GB | Có | Soft limit ở 80% (warning) → Hard limit ở 100% (block upload) |
 | Số documents per KB | 10,000 | Có | Hard limit |
 | Document size tối đa | 200 MB per file | Có | Hard limit — reject upload |
-| Ingestion concurrency | 10 documents đồng thời per tenant | Có | Queue-based throttling |
+| Ingestion concurrency | 10 documents đồng thời | Có | Queue-based throttling |
 | Query rate limit | 60 queries/phút per user | Có | Rate limiter → HTTP 429 |
 | Export | 5 exports/ngày per user | Có | Soft limit |
 
-- Admin có dashboard xem usage hiện tại vs quota per tenant / per user.
-- Alert khi tenant đạt 80% quota bất kỳ resource nào.
+- Admin có dashboard xem usage hiện tại vs quota per user.
+- Alert khi đạt 80% quota bất kỳ resource nào.
 
 **User Onboarding / Offboarding:**
 
 | Flow | Process |
 |---|---|
-| Onboarding | User được tạo bởi Admin hoặc provision qua SSO. Default role = User. Được assign vào tenant. Có thể được add vào groups ngay lúc tạo. |
-| Offboarding | Admin deactivate user → User không thể login, mọi active session bị revoke. KB mà user là owner: Admin chọn 1 trong 3 option — (1) Transfer ownership sang user khác, (2) Archive toàn bộ KB, (3) Delete toàn bộ KB. KB mà user được share: permission tự động bị revoke. Audit log ghi lại toàn bộ offboarding actions. |
+| Onboarding | User tự đăng ký qua email/password hoặc OAuth2 (Google, GitHub). Default role = User. Có thể được add vào groups bởi Admin. Admin cũng có thể tạo user thủ công nếu cần. |
+| Offboarding | Admin deactivate/ban user → User không thể login, mọi active session bị revoke. KB mà user là owner: Admin chọn 1 trong 3 option — (1) Transfer ownership sang user khác, (2) Archive toàn bộ KB, (3) Delete toàn bộ KB. KB mà user được share: permission tự động bị revoke. Audit log ghi lại toàn bộ actions. |
 | Dormant account | Account không login trong 90 ngày → flag `DORMANT`. Admin nhận notification để review. Không auto-deactivate (tránh mất data). |
 
 **Admin Monitoring Dashboard:**
@@ -222,7 +222,7 @@ Admin cần có visibility vào:
 | Metric | Mô tả |
 |---|---|
 | Active users | Số user active trong 7 / 30 ngày |
-| KB usage | Số KB, tổng documents, tổng storage per tenant |
+| KB usage | Số KB, tổng documents, tổng storage hệ thống |
 | Ingestion health | Số documents đang process, success rate, fail rate, DLQ size |
 | Query metrics | Queries per day, P50/P95 latency, top queried KBs |
 | Resource utilization | Storage usage vs quota, queue backlog, worker utilization |
@@ -374,6 +374,7 @@ RAG / QA — Retrieval-Augmented Generation: tìm kiếm tài liệu liên quan 
 | v1.0 | 2025-01-27 | Initial brief |
 | v2.0 | 2025-03-03 | Redefine user persona (knowledge worker thay vì non-technical user). Thêm Content Type Detection & Segmentation module. Thêm Error Handling & Retry Strategy. Thêm evaluation module extensibility hook. Thêm phase mapping. Thêm success metrics cho error rate và latency. Cập nhật pipeline flow. |
 | v2.1 | 2025-03-03 | Thêm full Governance (Section 5): Data Governance (lifecycle, retention, classification, export, backup) + User/Admin Governance (audit logging, quota/rate limiting, onboarding/offboarding, admin monitoring dashboard). Cập nhật phase mapping để include governance tasks. Thêm governance-related success metrics. |
+| v2.2 | 10/03/2026 | Chuyển hướng sang B2C single-tenant: bỏ toàn bộ multi-tenant references, đổi SSO doanh nghiệp → Email/Password + OAuth2 (Google, GitHub), cập nhật Admin persona từ onboarding B2B sang B2C self-registration flow. |
 
 ---
 
