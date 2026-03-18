@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(git add CLAUDE.md docs/01_Business_Logic/ docs/02_System_Architecture/ docs/03_Data_Integration/ docs/04_Security_Tiers/ \"docs/05_POC_&_Roadmap/\" docs/99_References/ docs/PLAYBOOK.md docs/PROGRESS.md agent-factory/plan-agents/01-product-strategist.md agent-factory/plan-agents/02a-ux-designer.md agent-factory/plan-agents/02b-system-architect.md agent-factory/plan-agents/04-data-pipeline.md agent-factory/plan-agents/05-integration-tester.md agent-factory/plan-agents/06-debugger.md docs/01_prd.md docs/02_srs.md docs/02a_ux_design.md docs/02b_system_architecture.md docs/future-update.md)",
+      "Bash(git commit:*)",
+      "Bash(git push)",
+      "Bash(git push origin main)",
+      "Bash(git add docs/01_Business_Logic/01_prd.md docs/01_Business_Logic/02_user_personas.md docs/01_Business_Logic/03_user_stories.md docs/01_Business_Logic/04_success_metrics.md docs/02_System_Architecture/01_high_level_architecture.md docs/02_System_Architecture/02_component_design.md docs/02_System_Architecture/03_api_design.md docs/02_System_Architecture/04_pipeline_design.md docs/02_System_Architecture/05_deployment_architecture.md docs/02_System_Architecture/_overview.md docs/04_Security_Tiers/_overview.md)"
+    ]
+  }
+}
