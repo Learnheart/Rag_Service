@@ -37,8 +37,8 @@ dependencies = [
     "lxml>=5.0.0",
     # Vector DB
     "pymilvus>=2.4.0",
-    # Fulltext Search
-    "elasticsearch[async]>=8.0.0",
+    # Fulltext Search (pin <9 vì ES server 8.x, client 9.x không tương thích)
+    "elasticsearch[async]>=8.0.0,<9.0.0",
 ]
 
 [project.optional-dependencies]

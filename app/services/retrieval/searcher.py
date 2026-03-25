@@ -161,7 +161,7 @@ def _search_elasticsearch(query_text: str, kb_id: str, top_k: int) -> list[Searc
                     }
                 },
                 size=top_k,
-                _source=["chunk_id", "content", "document_id", "kb_id", "metadata"],
+                source=["chunk_id", "content", "document_id", "kb_id", "metadata"],
             )
             for rank, hit in enumerate(resp["hits"]["hits"]):
                 src = hit["_source"]

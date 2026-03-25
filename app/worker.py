@@ -8,6 +8,7 @@ celery_app = Celery(
     "rag_service",
     broker=settings.CELERY_BROKER_URL,
     backend=settings.CELERY_BROKER_URL,
+    include=["app.tasks.ingestion"],
 )
 
 celery_app.conf.update(

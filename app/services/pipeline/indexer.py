@@ -109,45 +109,50 @@ class ESIndexer:
         if self.client.indices.exists(index=index_name):
             return
 
-        body = {
-            "settings": {
-                "number_of_shards": 1,
-                "number_of_replicas": 0,
-                "analysis": {
-                    "analyzer": {
-                        "vietnamese": {
-                            "type": "custom",
-                            "tokenizer": "icu_tokenizer",
-                            "filter": ["icu_folding", "lowercase"],
-                        }
+        mappings = {
+            "properties": {
+                "chunk_id": {"type": "keyword"},
+                "content": {"type": "text", "analyzer": analyzer},
+                "document_id": {"type": "keyword"},
+                "kb_id": {"type": "keyword"},
+                "user_id": {"type": "keyword"},
+                "is_active": {"type": "boolean"},
+                "metadata": {"type": "object"},
+            }
+        }
+
+        base_settings = {"number_of_shards": 1, "number_of_replicas": 0}
+        icu_settings = {
+            **base_settings,
+            "analysis": {
+                "analyzer": {
+                    "vietnamese": {
+                        "type": "custom",
+                        "tokenizer": "icu_tokenizer",
+                        "filter": ["icu_folding", "lowercase"],
                     }
-                } if analyzer == "vietnamese" else {},
-            },
-            "mappings": {
-                "properties": {
-                    "chunk_id": {"type": "keyword"},
-                    "content": {"type": "text", "analyzer": analyzer},
-                    "document_id": {"type": "keyword"},
-                    "kb_id": {"type": "keyword"},
-                    "user_id": {"type": "keyword"},
-                    "is_active": {"type": "boolean"},
-                    "metadata": {"type": "object"},
                 }
             },
         }
 
-        try:
-            self.client.indices.create(index=index_name, body=body)
-            logger.info(f"Created ES index: {index_name}")
-        except Exception as e:
-            # ICU analyzer có thể chưa cài — fallback standard
-            if "icu_tokenizer" in str(e):
-                body["settings"]["analysis"] = {}
-                body["mappings"]["properties"]["content"]["analyzer"] = "standard"
-                self.client.indices.create(index=index_name, body=body)
-                logger.warning(f"Created ES index {index_name} with standard analyzer (ICU unavailable)")
-            else:
-                raise
+        if analyzer == "vietnamese":
+            try:
+                self.client.indices.create(
+                    index=index_name, settings=icu_settings, mappings=mappings,
+                )
+                logger.info(f"Created ES index: {index_name} (vietnamese analyzer)")
+                return
+            except Exception as e:
+                if "icu_tokenizer" in str(e) or "analysis-icu" in str(e):
+                    logger.warning(f"ICU plugin unavailable, falling back to standard analyzer")
+                    mappings["properties"]["content"]["analyzer"] = "standard"
+                else:
+                    raise
+
+        self.client.indices.create(
+            index=index_name, settings=base_settings, mappings=mappings,
+        )
+        logger.info(f"Created ES index: {index_name} (standard analyzer)")
 
     def bulk_index(
         self,
@@ -174,7 +179,7 @@ class ESIndexer:
             })
 
         if actions:
-            self.client.bulk(body=actions, refresh="wait_for")
+            self.client.bulk(operations=actions, refresh="wait_for")
             logger.info(f"ES: indexed {len(chunk_ids)} chunks into {index_name}")
 
 

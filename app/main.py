@@ -16,8 +16,14 @@ logger = logging.getLogger(__name__)
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    # Startup: cấu hình structured logging
-    setup_logging(level=settings.LOG_LEVEL, fmt=settings.LOG_FORMAT)
+    # Startup: cấu hình structured logging (multi-level file handlers)
+    setup_logging(
+        level=settings.LOG_LEVEL,
+        fmt=settings.LOG_FORMAT,
+        log_dir=settings.LOG_DIR,
+        max_bytes=settings.LOG_MAX_SIZE_MB * 1024 * 1024,
+        backup_count=settings.LOG_BACKUP_COUNT,
+    )
 
     # Startup: validate JWT secret
     settings.validate_jwt_secret()

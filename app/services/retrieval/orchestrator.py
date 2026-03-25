@@ -34,6 +34,11 @@ async def process_query(
     warnings = []
     t_start = time.time()
 
+    logger.info(
+        f"[query] Received query on kb={kb_id}",
+        extra={"kb_id": kb_id, "user_id": user_id, "query": query[:200]},
+    )
+
     # 1. Embed query (multi-model)
     t = time.time()
     query_vectors = await _embed_query(query)
@@ -46,6 +51,11 @@ async def process_query(
     latency["search_ms"] = int((time.time() - t) * 1000)
 
     if not search_results:
+        logger.info(
+            f"[query] No results for kb={kb_id}",
+            extra={"kb_id": kb_id, "embedding_ms": latency["embedding_ms"],
+                    "search_ms": latency["search_ms"], "result_count": 0},
+        )
         return _build_response("", "Không tìm thấy tài liệu liên quan.", [], latency, warnings, t_start)
 
     # Enrich content từ PostgreSQL nếu thiếu (vector search chỉ trả ID)
@@ -67,6 +77,21 @@ async def process_query(
 
     # 5. Audit logging cho CONFIDENTIAL KB
     await _audit_confidential_query(db, kb_id, query, reranked, user_id, user_role)
+
+    total_ms = int((time.time() - t_start) * 1000)
+    logger.info(
+        f"[query] Completed kb={kb_id} → {len(reranked)} sources in {total_ms}ms",
+        extra={
+            "kb_id": kb_id, "user_id": user_id,
+            "result_count": len(reranked), "source_count": min(len(reranked), 10),
+            "embedding_ms": latency["embedding_ms"],
+            "search_ms": latency["search_ms"],
+            "reranking_ms": latency["reranking_ms"],
+            "llm_generation_ms": latency["llm_generation_ms"],
+            "total_ms": total_ms,
+            "search_mode": "hybrid",
+        },
+    )
 
     return _build_response(query, answer, reranked, latency, warnings, t_start)
 

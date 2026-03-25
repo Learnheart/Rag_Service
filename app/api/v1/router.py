@@ -7,6 +7,8 @@ from app.api.v1.documents import router as doc_router
 from app.api.v1.query import router as query_router
 from app.api.v1.kb_sharing import router as sharing_router
 from app.api.v1.pipelines import router as pipeline_router
+from app.api.v1.admin.users import router as admin_users_router
+from app.api.v1.admin.config import router as admin_config_router
 
 api_router = APIRouter()
 
@@ -20,3 +22,5 @@ api_router.include_router(doc_router, prefix="/api/v1")
 api_router.include_router(query_router, prefix="/api/v1")
 api_router.include_router(sharing_router, prefix="/api/v1")
 api_router.include_router(pipeline_router, prefix="/api/v1")
+api_router.include_router(admin_users_router, prefix="/api/v1")
+api_router.include_router(admin_config_router, prefix="/api/v1")

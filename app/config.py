@@ -70,6 +70,9 @@ class Settings(BaseSettings):
     # Logging
     LOG_LEVEL: str = "INFO"
     LOG_FORMAT: str = "json"  # "json" hoặc "text"
+    LOG_DIR: str = "logs"  # Thư mục chứa log files
+    LOG_MAX_SIZE_MB: int = 50  # Kích thước tối đa mỗi file log (MB)
+    LOG_BACKUP_COUNT: int = 10  # Số file backup giữ lại khi rotate
 
     # CORS
     CORS_ORIGINS: str = ""  # Comma-separated origins, empty = allow all (dev only)

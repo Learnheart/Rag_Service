@@ -18,6 +18,9 @@ env/
 # IDE
 .vscode/
 .idea/
+
+# Log files
+logs/
 *.swp
 *.swo
 
@@ -39,3 +42,8 @@ docker-data/
 
 # uv
 uv.lock
+
+# Local inference scripts (device-specific)
+scripts/local_inference/
+scripts/local_inference/.pipeline_state
+scripts/local_inference/gpu_monitor.log
