@@ -9,7 +9,7 @@ from httpx import ASGITransport, AsyncClient
 from app.main import app
 from app.models import Base
 
-_pg_dsn = "postgresql://postgres:postgres@localhost:5432/rag_service"
+_pg_dsn = "postgresql://postgres:postgres@localhost:5432/rag_service_db"
 
 
 @pytest_asyncio.fixture

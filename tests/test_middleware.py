@@ -17,7 +17,7 @@ async def client():
     from app.database import engine
     await engine.dispose()
     import asyncpg
-    conn = await asyncpg.connect("postgresql://postgres:postgres@localhost:5432/rag_service")
+    conn = await asyncpg.connect("postgresql://postgres:postgres@localhost:5432/rag_service_db")
     try:
         from app.models import Base
         table_names = ", ".join(f'"{t.name}"' for t in reversed(Base.metadata.sorted_tables))

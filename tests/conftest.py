@@ -10,7 +10,7 @@ from app.models import Base
 # Tạo TRUNCATE statement 1 lần
 _table_names = ", ".join(f'"{t.name}"' for t in reversed(Base.metadata.sorted_tables))
 _truncate_sql = f"TRUNCATE {_table_names} CASCADE"
-_pg_dsn = "postgresql://postgres:postgres@localhost:5432/rag_service"
+_pg_dsn = "postgresql://postgres:postgres@localhost:5432/rag_service_db"
 
 
 @pytest_asyncio.fixture
