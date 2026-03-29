@@ -20,7 +20,7 @@ class Settings(BaseSettings):
     DEBUG: bool = False
 
     # Database
-    DATABASE_URL: str = "postgresql+asyncpg://postgres:postgres@localhost:5432/rag_service"
+    DATABASE_URL: str = "postgresql+asyncpg://postgres:postgres@localhost:5432/rag_service_db"
 
     # Redis
     REDIS_URL: str = "redis://localhost:6379/0"
@@ -29,7 +29,7 @@ class Settings(BaseSettings):
     MINIO_ENDPOINT: str = "localhost:9000"
     MINIO_ACCESS_KEY: str = "minioadmin"
     MINIO_SECRET_KEY: str = "minioadmin"
-    MINIO_BUCKET: str = "rag-storage"
+    MINIO_BUCKET: str = "rag-service-bucket"
     MINIO_SECURE: bool = False
 
     # JWT
@@ -47,9 +47,11 @@ class Settings(BaseSettings):
     # Milvus
     MILVUS_HOST: str = "localhost"
     MILVUS_PORT: int = 19530
+    MILVUS_COLLECTION_PREFIX: str = "rag_service_"
 
     # Elasticsearch
     ELASTICSEARCH_URL: str = "http://localhost:9200"
+    ELASTICSEARCH_INDEX_PREFIX: str = "rag_service_"
 
     # AIEP (Embedding)
     AIEP_BASE_URL: str = "http://localhost:8080"
